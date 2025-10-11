@@ -4,14 +4,15 @@ const withBundleAnalyzer = require("@next/bundle-analyzer")({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = withBundleAnalyzer({
-  output: process.env.BUILD_STANDALONE === "true" ? "standalone" : undefined,
+  output: "export", // ✅ Enables static export (replaces `next export`)
   reactStrictMode: true,
   pageExtensions: ["ts", "tsx", "js"],
   eslint: {
     dirs: ["src"],
   },
   images: {
-    domains: ["https://flagcdn.com"],
+    unoptimized: true, // ✅ Disable image optimization (required for static export)
+    domains: ["flagcdn.com"], // ✅ Removed protocol (should NOT include https://)
   },
   webpack: (config) => {
     config.module.rules.push({
@@ -25,7 +26,6 @@ const nextConfig = withBundleAnalyzer({
       child_process: false,
       tls: false,
     };
-
     return config;
   },
 });
