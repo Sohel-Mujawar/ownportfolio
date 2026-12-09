@@ -1,4 +1,4 @@
-import { Field, Form, Formik } from "formik";
+import { Field, Form, Formik, type FormikHelpers } from "formik";
 import * as Yup from "yup";
 import { Loader2Icon } from "lucide-react";
 
@@ -18,18 +18,20 @@ export type ContactFormValues = Yup.InferType<typeof mailValidationSchema>;
 export type FormFields = {
   name: keyof ContactFormValues;
   label: string;
-  type: "text";
+  type: "text" | "email";
   fieldType: "text" | "textarea";
   placeholder: string;
+  autoComplete?: string;
 };
 
 const FormFieldsData: FormFields[] = [
   {
     name: "email",
     label: "Email",
-    type: "text",
+    type: "email",
     fieldType: "text",
     placeholder: "Email",
+    autoComplete: "email",
   },
   {
     name: "name",
@@ -37,6 +39,7 @@ const FormFieldsData: FormFields[] = [
     type: "text",
     fieldType: "text",
     placeholder: "Name",
+    autoComplete: "name",
   },
   {
     name: "subject",
@@ -44,6 +47,7 @@ const FormFieldsData: FormFields[] = [
     type: "text",
     fieldType: "text",
     placeholder: "Subject",
+    autoComplete: "off",
   },
   {
     name: "message",
@@ -63,8 +67,12 @@ const initialFormValues: ContactFormValues = {
 
 export interface ContactFormProps {
   isSubmitting: boolean;
-  // eslint-disable-next-line
-  handleSubmit: (values: ContactFormValues) => Promise<void>;
+  /* eslint-disable no-unused-vars */
+  handleSubmit: (
+    values: ContactFormValues,
+    helpers: FormikHelpers<ContactFormValues>,
+  ) => Promise<void>;
+  /* eslint-enable no-unused-vars */
 }
 
 export default function ContactForm({
@@ -79,7 +87,7 @@ export default function ContactForm({
         onSubmit={handleSubmit}
         validateOnChange
       >
-        <Form className="mt-6 flex flex-col gap-3">
+        <Form className="mt-6 flex flex-col gap-3" noValidate>
           {FormFieldsData.map((form) => (
             <div key={form.name} className="flex flex-col gap-1">
               <div>
@@ -100,7 +108,7 @@ export default function ContactForm({
                           {...field}
                           type={form.type}
                           placeholder={form.placeholder}
-                          autoComplete="off"
+                          autoComplete={form.autoComplete ?? "off"}
                         />
                         {Boolean(meta.touched && meta.error) && (
                           <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-red-400 md:text-sm">

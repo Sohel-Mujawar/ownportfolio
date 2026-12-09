@@ -2,12 +2,22 @@ import { type ExperienceShowcaseListItemProps } from "@/components/experience/ex
 
 export const EXPERIENCE: ExperienceShowcaseListItemProps[] = [
   {
+    title: "FullStack Developer",
+    organisation: {
+      name: "Freelancer",
+      href: "https://sohelmujawar.netlify.app",
+    },
+    date: "March 2026 - Present",
+    location: "Sangli",
+    description: "Reactjs and React Native app development & Own Startup ",
+  },
+  {
     title: "Web Developer",
     organisation: {
       name: "PhygitalTech",
       href: "https://phygitaltech.in/",
     },
-    date: "Nov 2024 - Present",
+    date: "Sep 2024 - March 2026 ",
     location: "Sangli",
     description: "Reactjs and Nextjs app development & React Native",
   },
@@ -17,7 +27,7 @@ export const EXPERIENCE: ExperienceShowcaseListItemProps[] = [
       name: "ZeroVega Technology",
       href: "https://zerovaega.com/",
     },
-    date: "Aug 2024 - Oct 2024",
+    date: "Jun 2024 - Aug 2024",
     location: "Kolhapur",
     description:
       "Angular for frontend development, backend development with Express and Node.js, and worked with Content Management Systems (CMS).",

@@ -1,122 +1,164 @@
 import { type ProjectCardProps } from "@/components/projects/project-card";
 import { type ProjectShowcaseListItem } from "@/components/projects/project-showcase-list";
-// import { siteMetadata } from "@/data/siteMetaData.mjs";
 
 export const PROJECT_SHOWCASE: ProjectShowcaseListItem[] = [
   {
     index: 0,
-    title: "Daily Task Manager Mobile App",
-    href: "/projects",
-    tags: ["ReactNative", "Tailwindcss", "CLI"],
+    title: "TempoPe",
+    href: "/projects#tempope",
+    liveHref: "https://tempope.in/",
+    status: "Startup · Live",
+    statusTone: "live",
+    tags: ["Startup Project", "Transport & Logistics", "Booking", "Web App"],
     image: {
-      LIGHT: "/images/projects/taskmanagehome.jpeg",
-      DARK: "/images/projects/taskmanagehome.jpeg",
+      LIGHT: "/images/projects/tempopeapp.png",
+      DARK: "/images/projects/tempopeapp.png",
     },
   },
   {
     index: 1,
-    title: "Car Rental Web App",
-    href: "/projects",
-    tags: [
-      "Reactjs",
-      "Tailwindcss",
-      "Scss",
-      "Vite",
-      "React-router-dom",
-      "Redux",
-      "Vercel",
-    ],
+    title: "Samarth Neuro Hospital",
+    href: "/projects#samarth-neuro",
+    liveHref: "https://samarthneuro.com/",
+    status: "Live",
+    statusTone: "live",
+    tags: ["Healthcare", "Superspeciality Portal", "Appointments", "Web App"],
     image: {
-      LIGHT: "/images/projects/carrentalhome.webp",
-      DARK: "/images/projects/carrentalhome.webp",
+      LIGHT: "/images/projects/samarthneuro.png",
+      DARK: "/images/projects/samarthneuro.png",
     },
   },
   {
     index: 2,
-    title: "Travel Trove Web App",
-    href: "/projects",
-    tags: ["Reactjs", "Vite", "Tailwindcss", "Vercel", "Zustand", "React DND"],
+    title: "Dr. Joshi's Cancer Centre",
+    href: "/projects#dr-joshi-cancer-centre",
+    status: "Local Server Desktop App",
+    statusTone: "local",
+    tags: [
+      "Desktop Application",
+      "Local Server",
+      "Triage Queue",
+      "Hospital ERP",
+    ],
     image: {
-      LIGHT: "/images/projects/travelhome.png",
-      DARK: "/images/projects/travelhome.png",
+      LIGHT: "/images/projects/drjoshidashboard.png",
+      DARK: "/images/projects/drjoshidashboard.png",
+    },
+  },
+  {
+    index: 3,
+    title: "All-in-One Dental Software",
+    href: "/projects#all-in-one-dental-software",
+    status: "In Testing · Updating",
+    statusTone: "testing",
+    tags: [
+      "Dental Clinic SaaS",
+      "Odontogram",
+      "Billing & Imaging",
+      "Testing Phase",
+    ],
+    image: {
+      LIGHT: "/images/projects/Dentalsoftware.png",
+      DARK: "/images/projects/Dentalsoftware.png",
     },
   },
 ];
 
 export const PROJECTS_CARD: ProjectCardProps[] = [
   {
+    id: "tempope",
+    name: "TempoPe — Transport Service",
+    status: "Startup · Live",
+    statusTone: "live",
+    category: "live",
+    imageUrl: ["/images/projects/tempopeapp.png"],
+    tags: ["Own Startup", "Logistics", "Live Booking", "Tracking"],
+    description:
+      "My own software startup project built to simplify local deliveries and heavy transport, starting with Sangli District. Offers instant vehicle booking, driver onboarding, and live booking tracking.",
+    liveWebsiteHref: "https://tempope.in/",
+  },
+  {
+    id: "samarth-neuro",
+    name: "Samarth Neuro & Superspeciality Hospital",
+    status: "Live",
+    statusTone: "live",
+    category: "live",
+    imageUrl: ["/images/projects/samarthneuro.png"],
+    tags: [
+      "Healthcare",
+      "Hospital Website",
+      "Doctor Directory",
+      "Appointments",
+    ],
+    description:
+      "Official web application for Samarth Neuro & Superspeciality Hospital showcasing trauma and emergency care, doctor search, medical departments, gallery, blogs, careers, and online appointment booking.",
+    liveWebsiteHref: "https://samarthneuro.com/",
+  },
+  {
+    id: "dr-joshi-cancer-centre",
+    name: "Dr. Joshi's Cancer Centre & Haematology",
+    status: "Local Server Desktop App",
+    statusTone: "local",
+    category: "desktop",
+    imageUrl: ["/images/projects/drjoshidashboard.png"],
+    tags: ["Desktop App", "Local Server", "Triage Queue", "Pharmacy & Records"],
+    description:
+      "Custom-made local server desktop application built for Dr. Joshi's Cancer Centre & Haematology. Features role-based assistant and doctor workflows, live triage queue, patient visit tracking, pharmacy records, and Red Sheet management.",
+  },
+  {
+    id: "all-in-one-dental-software",
+    name: "All-in-One Dental Software",
+    status: "In Testing · Updating",
+    statusTone: "testing",
+    category: "testing",
+    imageUrl: ["/images/projects/Dentalsoftware.png"],
+    tags: ["Dental SaaS", "Odontogram", "Clinical Diary", "In Testing"],
+    description:
+      "All-in-one dental clinic management platform currently working in the testing and updating phase (not yet deployed). Includes interactive Odontogram charting, appointments, clinical diary, imaging uploads, billing, and checkup reminders.",
+  },
+  {
+    id: "daily-task-manager",
     name: "Daily Task Manager Mobile App",
     favicon: "/images/projects/taskmanagelanding.jpeg",
+    status: "Mobile App",
+    statusTone: "local",
+    category: "other",
     imageUrl: [
       "/images/projects/taskmanagelanding.jpeg",
       "/images/projects/taskmanagehome.jpeg",
     ],
+    tags: ["React Native", "Tailwind CSS", "CLI"],
     description:
-      "A sleek Daily Task Manager app built with React Native and Tailwind CSS to create, track, and organize daily tasks effortlessly. It uses session storage to preserve user data during sessions, ensuring a smooth and productive experience.",
-    sourceCodeHref: "https://github.com/BUMBAIYA/jsontree",
-    liveWebsiteHref: "https://jsontree.vercel.app",
+      "A sleek Daily Task Manager app built with React Native and Tailwind CSS to create, track, and organize daily tasks effortlessly. Uses session storage to preserve user data during sessions.",
   },
   {
+    id: "car-rental",
     name: "Car Rental Web App",
     favicon: "/images/projects/logos/carrentallogo.png",
+    status: "Live",
+    statusTone: "live",
+    category: "live",
     imageUrl: [
       "/images/projects/carrentalhome.webp",
       "/images/projects/carrentalpage.png",
     ],
+    tags: ["React.js", "Tailwind CSS", "Redux", "Vite"],
     description:
-      "Keep track of projects and tasks in different categories. Drag and drop card from tables. Assign user and priority to task and many more features. This app is made using Reactjs, Typescript, Tailwindcss and React-beautiful-dnd library.",
-    sourceCodeHref: "https://github.com/BUMBAIYA/kanban",
+      "Responsive car rental platform featuring vehicle browsing, filtering, and booking flows built with React.js, Tailwind CSS, SCSS, and Redux.",
     liveWebsiteHref: "https://car-rental-web-app-alpha.vercel.app",
   },
   {
+    id: "travel-trove",
     name: "Travel Trove Web App",
-    favicon: "/images/projects/logos/travelTrove.ico",
+    status: "Web App",
+    statusTone: "local",
+    category: "other",
     imageUrl: [
       "/images/projects/travelhome.png",
       "/images/projects/travelsearch.png",
-      // "/images/projects/travelpage2.png",
-      // "/images/projects/travelpage3.png",
     ],
+    tags: ["React.js", "Vite", "Tailwind CSS", "Zustand"],
     description:
-      "Many short and fun games using Reactjs, Typescript and Tailwindcss with collaboration with other developers",
-    sourceCodeHref: "https://github.com/BUMBAIYA/ManyGames",
-    liveWebsiteHref: "",
+      "Travel discovery and search web application built with React.js, Vite, Tailwind CSS, and Zustand.",
   },
-  // {
-  //   name: "My portfolio",
-  //   favicon: "/favicon.ico",
-  //   imageUrl: [
-  //     "/images/projects/portfolioDark.webp",
-  //     "/images/projects/portfolioLight.webp",
-  //   ],
-  //   description:
-  //     "My personal portfolio website made using Nextjs, tailwindcss and framer motion.",
-  //   sourceCodeHref: "https://github.com/BUMBAIYA/amitchauhan-v2",
-  //   liveWebsiteHref: siteMetadata.siteUrl,
-  // },
-  // {
-  //   name: "Easy Calculator",
-  //   favicon: "/images/projects/logos/easyCalculator.ico",
-  //   imageUrl: [
-  //     "/images/projects/easyCalculator.webp",
-  //     "/images/projects/easyCalculator.webp",
-  //   ],
-  //   description:
-  //     "Get latest covid related stats in a table where user can filter using country and cases. It also has a map which show every countries data for quick view. It uses an open source api (disease.sh). Made using Reactjs, Javascript and MUI",
-  //   sourceCodeHref: "https://github.com/BUMBAIYA/CovidTracker",
-  //   liveWebsiteHref: "https://bumbaiya.github.io/CovidTracker",
-  // },
-  // {
-  //   name: "Stock predictor",
-  //   favicon: "/images/projects/logos/stockpredictor.ico",
-  //   imageUrl: [
-  //     "/images/projects/stockPredictor.webp",
-  //     "/images/projects/stockPredictorCandleChart.webp",
-  //     "/images/projects/stockPredictorCompareChart.webp",
-  //     "/images/projects/stockPredictorLineChart.webp",
-  //   ],
-  //   description:
-  //     "Get prediction of opening and closing price of stocks price. Frontend is made using Reactjs and backend is made using Flask and Machine learning model are trained using Tensorflow",
-  //   sourceCodeHref: "https://github.com/Rohrschachh/Stock-Market-Predictor",
-  // },
 ];

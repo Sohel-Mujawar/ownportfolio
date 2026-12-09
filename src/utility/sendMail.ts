@@ -1,5 +1,7 @@
 import { createTransport } from "nodemailer";
 
+import { siteMetadata } from "@/data/siteMetaData.mjs";
+
 export const sendMail = async function (
   name: string,
   email: string | "SELF",
@@ -8,11 +10,13 @@ export const sendMail = async function (
 ): Promise<{ status: number; message: string }> {
   const user = process.env.NODEMAILER_USER;
   const pass = process.env.NODEMAILER_PASS;
+  const recipient = process.env.NODEMAILER_TO || siteMetadata.email;
 
-  if (!user && !pass) {
-    return new Promise((resolve) =>
-      resolve({ status: 500, message: "Internal server error" }),
-    );
+  if (!user || !pass) {
+    return {
+      status: 500,
+      message: "Nodemailer credentials are not configured",
+    };
   }
 
   const transporter = createTransport({
@@ -24,10 +28,11 @@ export const sendMail = async function (
   });
 
   const mailOptions = {
-    from: process.env.NODEMAILER_USER,
-    to: process.env.NODEMAILER_USER,
-    subject: "Portfolio: [" + subject + " ]",
-    text: `${name}: <${email}>\n${message}`,
+    from: `"${name} via Portfolio" <${user}>`,
+    to: recipient,
+    replyTo: email !== "SELF" ? email : recipient,
+    subject: `Portfolio: [${subject}]`,
+    text: `From: ${name} <${email}>\nSubject: ${subject}\n\n${message}`,
   };
 
   return new Promise((resolve) => {
@@ -35,7 +40,7 @@ export const sendMail = async function (
       if (error) {
         resolve({ status: 500, message: "Failed to send mail" });
       } else {
-        resolve({ status: 200, message: "Mail send successfully" });
+        resolve({ status: 200, message: "Mail sent successfully" });
       }
     });
   });

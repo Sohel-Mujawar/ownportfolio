@@ -36,11 +36,18 @@ export default function AboutHero() {
           </FadeUp>
           <FadeUp key="description-1" duration={0.6} delay={0.2}>
             <p className="mt-8 text-base font-medium text-zinc-900 dark:text-zinc-300 sm:text-lg md:text-lg">
-              I turn vision into reality with code. Whether I&apos;m working on
-              a website or any digital product, I bring my commitment to design
-              excellence and user-centered thinking to every project I work on.
-              Explore my latest projects showcasing my expertise in Reactjs,
-              Nextjs, Javascript, Typescript and web development.
+              I turn vision into reality with code. As the founder of{" "}
+              <a
+                href="https://tempope.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-accent underline underline-offset-4 hover:opacity-80"
+              >
+                TempoPe
+              </a>
+              , my own transport and logistics software startup starting from
+              Sangli District, I bring design excellence and user-centered
+              engineering to every web, healthcare, and desktop product I build.
             </p>
           </FadeUp>
           <FadeUp key="description-2" duration={0.6} delay={0.4}>
@@ -49,8 +56,9 @@ export default function AboutHero() {
               <Link href="/projects" className="underline underline-offset-4">
                 <span className="text-accent">projects</span>
               </Link>{" "}
-              where I apply React.js, Next.js, JavaScript, TypeScript, and web
-              development expertise.
+              — from live startup and hospital platforms to custom local server
+              software — where I apply React.js, Next.js, JavaScript,
+              TypeScript, and modern software development expertise.
             </p>
           </FadeUp>
           <FadeRight

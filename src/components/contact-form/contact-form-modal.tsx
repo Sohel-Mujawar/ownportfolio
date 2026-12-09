@@ -1,6 +1,7 @@
 import { Dispatch, Fragment, SetStateAction, useState } from "react";
 
 import { Dialog, Transition } from "@headlessui/react";
+import { type FormikHelpers } from "formik";
 import { MailIcon, XIcon } from "lucide-react";
 
 import ContactForm, {
@@ -9,10 +10,47 @@ import ContactForm, {
 import ContactMailToast, {
   type MailSentToastState,
 } from "@/components/contact-form/contact-mail-toast";
+import { siteMetadata } from "@/data/siteMetaData.mjs";
 
 export interface ContactFormModelProps {
   showModal: boolean;
   setShowModal: Dispatch<SetStateAction<boolean>>;
+}
+
+async function sendViaFormSubmit(values: ContactFormValues) {
+  const response = await fetch(
+    `https://formsubmit.co/ajax/${siteMetadata.email}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: values.name,
+        email: values.email,
+        _replyto: values.email,
+        _subject: `Portfolio: ${values.subject}`,
+        _template: "table",
+        message: values.message,
+      }),
+    },
+  );
+
+  const data = (await response.json().catch(() => null)) as {
+    success?: boolean | string;
+    message?: string;
+  } | null;
+
+  if (response.ok && (data?.success === true || data?.success === "true")) {
+    return { ok: true as const, message: "Successfully sent email" };
+  }
+
+  return {
+    ok: false as const,
+    message:
+      data?.message || "Unable to send email right now. Please email directly.",
+  };
 }
 
 export default function ContactFormModal({
@@ -26,7 +64,10 @@ export default function ContactFormModal({
     message: "",
   });
 
-  const handleSubmit = async (values: ContactFormValues) => {
+  const handleSubmit = async (
+    values: ContactFormValues,
+    { resetForm }: FormikHelpers<ContactFormValues>,
+  ) => {
     setIsSendingMail(true);
     try {
       const response = await fetch("/api/sendmail", {
@@ -34,32 +75,74 @@ export default function ContactFormModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
+
       if (response.ok) {
         setToastState({
           type: "success",
           value: true,
           message: "Successfully sent email",
         });
+        resetForm();
+        setShowModal(false);
+        return;
+      }
+
+      if (response.status === 429) {
+        setToastState({
+          type: "warning",
+          value: true,
+          message: "Rate Limiter: Only 5 email per hour",
+        });
+        return;
+      }
+
+      // Static exports (output: "export") or unconfigured local Nodemailer fall back to FormSubmit
+      const fallbackResult = await sendViaFormSubmit(values);
+      if (fallbackResult.ok) {
+        setToastState({
+          type: "success",
+          value: true,
+          message: fallbackResult.message,
+        });
+        resetForm();
         setShowModal(false);
       } else {
         setToastState({
-          type: response.status === 429 ? "warning" : "failure",
+          type: "failure",
           value: true,
-          message:
-            response.status === 429
-              ? "Rate Limiter: Only 5 email per hour"
-              : "Oop! Unable to send email",
+          message: fallbackResult.message,
         });
       }
     } catch {
-      setToastState({
-        type: "failure",
-        value: true,
-        message: "Oop! Unable to send email",
-      });
+      try {
+        const fallbackResult = await sendViaFormSubmit(values);
+        if (fallbackResult.ok) {
+          setToastState({
+            type: "success",
+            value: true,
+            message: fallbackResult.message,
+          });
+          resetForm();
+          setShowModal(false);
+          return;
+        }
+        setToastState({
+          type: "failure",
+          value: true,
+          message: fallbackResult.message,
+        });
+      } catch {
+        setToastState({
+          type: "failure",
+          value: true,
+          message: "Oop! Unable to send email",
+        });
+      }
+    } finally {
+      setIsSendingMail(false);
     }
-    setIsSendingMail(false);
   };
+
   return (
     <>
       <Transition show={showModal} as={Fragment}>
@@ -96,6 +179,8 @@ export default function ContactFormModal({
                     <span>Send Message</span>
                   </Dialog.Title>
                   <button
+                    type="button"
+                    aria-label="Close contact dialog"
                     className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-accent bg-background p-2 text-sm text-accent transition-transform hover:scale-[1.05] hover:bg-background"
                     onClick={() => setShowModal(false)}
                   >
@@ -106,6 +191,15 @@ export default function ContactFormModal({
                   isSubmitting={isSendingMail}
                   handleSubmit={handleSubmit}
                 />
+                <p className="mt-4 text-center text-xs text-background/80">
+                  Or email directly at{" "}
+                  <a
+                    href={`mailto:${siteMetadata.email}`}
+                    className="font-semibold underline underline-offset-2 hover:text-background"
+                  >
+                    {siteMetadata.email}
+                  </a>
+                </p>
               </Dialog.Panel>
             </Transition.Child>
           </div>

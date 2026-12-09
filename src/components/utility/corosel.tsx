@@ -34,9 +34,14 @@ const swipePower = (offset: number, velocity: number) => {
 export type CoroselProps = {
   aspectRatio: number;
   images: string[];
+  alt?: string;
 };
 
-export default function Corosel({ aspectRatio = 1, images }: CoroselProps) {
+export default function Corosel({
+  aspectRatio = 1,
+  images,
+  alt = "Project",
+}: CoroselProps) {
   const [[page, direction], setPage] = useState([0, 0]);
 
   const imageIndex = wrap(0, images.length, page);
@@ -46,12 +51,16 @@ export default function Corosel({ aspectRatio = 1, images }: CoroselProps) {
   };
 
   return (
-    <div className="relative w-full overflow-hidden" style={{ aspectRatio }}>
+    <div
+      className="relative w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900"
+      style={{ aspectRatio }}
+    >
       <AnimatePresence initial={false} custom={direction}>
         <motion.img
           key={page}
           loading="lazy"
-          className="h-full w-full bg-cover"
+          alt={`${alt} screenshot ${imageIndex + 1}`}
+          className="block h-full w-full object-contain object-center"
           style={{ aspectRatio }}
           src={images[imageIndex]}
           custom={direction}
@@ -63,10 +72,11 @@ export default function Corosel({ aspectRatio = 1, images }: CoroselProps) {
             x: { type: "spring", stiffness: 300, damping: 30 },
             opacity: { duration: 0.2 },
           }}
-          drag="x"
+          drag={images.length > 1 ? "x" : false}
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={1}
           onDragEnd={(e, { offset, velocity }) => {
+            if (images.length <= 1) return;
             const swipe = swipePower(offset.x, velocity.x);
             if (swipe < -swipeConfidenceThreshold) {
               paginate(1);
@@ -76,31 +86,37 @@ export default function Corosel({ aspectRatio = 1, images }: CoroselProps) {
           }}
         ></motion.img>
       </AnimatePresence>
-      <div className="absolute bottom-0 flex h-12 w-full items-center justify-center gap-2">
-        <button
-          onClick={() => paginate(1)}
-          className="hidden h-4 w-4 lg:inline-block"
-        >
-          <BiSolidLeftArrow className="fill-zinc-700 dark:fill-zinc-400" />
-        </button>
-        {images.map((_, index) => (
-          <span
-            key={index}
-            className={classNames(
-              "h-2 w-2 rounded-full",
-              index === imageIndex
-                ? "bg-accent"
-                : "bg-zinc-700 dark:bg-zinc-400",
-            )}
-          ></span>
-        ))}
-        <button
-          onClick={() => paginate(-1)}
-          className="hidden h-4 w-4 lg:inline-block"
-        >
-          <BiSolidLeftArrow className="rotate-180 fill-zinc-700 dark:fill-zinc-400" />
-        </button>
-      </div>
+      {images.length > 1 && (
+        <div className="absolute bottom-0 flex h-12 w-full items-center justify-center gap-2">
+          <button
+            type="button"
+            aria-label="Previous screenshot"
+            onClick={() => paginate(1)}
+            className="hidden h-4 w-4 lg:inline-block"
+          >
+            <BiSolidLeftArrow className="fill-zinc-700 dark:fill-zinc-400" />
+          </button>
+          {images.map((_, index) => (
+            <span
+              key={index}
+              className={classNames(
+                "h-2 w-2 rounded-full",
+                index === imageIndex
+                  ? "bg-accent"
+                  : "bg-zinc-700 dark:bg-zinc-400",
+              )}
+            ></span>
+          ))}
+          <button
+            type="button"
+            aria-label="Next screenshot"
+            onClick={() => paginate(-1)}
+            className="hidden h-4 w-4 lg:inline-block"
+          >
+            <BiSolidLeftArrow className="rotate-180 fill-zinc-700 dark:fill-zinc-400" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

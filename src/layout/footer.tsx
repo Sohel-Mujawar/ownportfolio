@@ -14,9 +14,10 @@ export default function Footer() {
         <a
           href={`mailto:${siteMetadata.email}`}
           target="_blank"
+          rel="noopener noreferrer"
           className="mb-6 cursor-pointer text-center text-2xl font-bold underline sm:text-4xl lg:text-6xl"
         >
-          <span>sohelmujawar2292@</span>
+          <span>sohelmujawar786313@</span>
           <br />
           <span>gmail.com</span>
         </a>

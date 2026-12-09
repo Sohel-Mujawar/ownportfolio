@@ -26,7 +26,7 @@ export const EDUCATION: ExperienceShowcaseListItemProps[] = [
   {
     title: "Higher Secondary Education",
     organisation: {
-      name: "Mithibai College",
+      name: "Sangli College",
       href: "https://www..ac.in/",
     },
     date: "2017-2018",
